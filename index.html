@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operational Intake — The Marlin Alliance</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #303392;
+    --cyan: #007FC4;
+    --black: #000000;
+    --gray: #666666;
+    --light-gray: #f4f5f7;
+    --border: #e0e2e8;
+    --white: #ffffff;
+    --success: #1a7a4a;
+    --text: #1a1a2e;
+    --text-muted: #666666;
+  }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--light-gray);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+  }
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-mark {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+  .logo-text .the {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .logo-text .marlin {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .logo-text .alliance {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cyan);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .header-title {
+    text-align: right;
+  }
+  .header-title h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .header-title p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 2px;
+  }
+  /* diagonal lines decoration */
+  .header-deco {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 120px;
+    opacity: 0.08;
+    z-index: 1;
+  }
+  .header-deco line { stroke: white; stroke-width: 2; }
+
+  /* MAIN CONTAINER */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 32px 64px;
+  }
+
+  /* SCREENS */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 32px;
+    margin-bottom: 24px;
+  }
+
+  /* TYPOGRAPHY */
+  h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+  p { margin-bottom: 12px; color: var(--text); }
+  p:last-child { margin-bottom: 0; }
+
+  /* FORM ELEMENTS */
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  input[type="text"], input[type="password"], select, textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.15s;
+    outline: none;
+  }
+  input[type="text"]:focus, input[type="password"]:focus, select:focus, textarea:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(0,127,196,0.12);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.6;
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-group:last-child { margin-bottom: 0; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 24px;
+    border-radius: 4px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #252880; }
+  .btn-cyan {
+    background: var(--cyan);
+    color: #fff;
+  }
+  .btn-cyan:hover { background: #006aaa; }
+  .btn-outline {
+    background: transparent;
+    color: var(--navy);
+    border: 1.5px solid var(--navy);
+  }
+  .btn-outline:hover { background: var(--light-gray); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--gray);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    padding: 8px 16px;
+  }
+  .btn-ghost:hover { background: var(--light-gray); }
+  .btn-danger {
+    background: #c0392b;
+    color: #fff;
+  }
+  .btn-danger:hover { background: #a93226; }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .progress-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 14px 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .progress-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--gray);
+    white-space: nowrap;
+  }
+  .progress-bar-track {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--cyan);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+  }
+  .progress-pct {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cyan);
+    min-width: 36px;
+    text-align: right;
+  }
+
+  /* SECTION NAV PILLS */
+  .section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .section-pill {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 3px;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    color: var(--gray);
+    background: transparent;
+    transition: all 0.15s;
+  }
+  .section-pill.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+  .section-pill.done {
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+  .section-pill.done::before {
+    content: '✓ ';
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--navy);
+  }
+  .section-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--border);
+    line-height: 1;
+    margin-right: 16px;
+    flex-shrink: 0;
+  }
+  .section-meta h2 { margin-bottom: 4px; }
+  .section-meta p { font-size: 14px; color: var(--text-muted); margin: 0; }
+
+  /* QUESTION */
+  .question-block {
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--light-gray);
+  }
+  .question-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .question-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .question-hint {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+
+  /* NAV BUTTONS */
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* WELCOME SCREEN */
+  .welcome-intro {
+    border-left: 4px solid var(--cyan);
+    padding-left: 20px;
+    margin-bottom: 28px;
+  }
+  .welcome-intro p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .role-select-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .what-to-expect {
+    background: var(--light-gray);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin-top: 24px;
+  }
+  .what-to-expect h3 { font-size: 13px; margin-bottom: 10px; color: var(--navy); }
+  .what-to-expect ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .what-to-expect ul li {
+    font-size: 14px;
+    color: var(--text-muted);
+    padding: 4px 0;
+    padding-left: 18px;
+    position: relative;
+  }
+  .what-to-expect ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+
+  /* SUBMIT SCREEN */
+  .submit-screen-icon {
+    width: 56px;
+    height: 56px;
+    background: #e8f7ef;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .submit-checkmark { color: var(--success); font-size: 28px; }
+
+  /* STATUS BADGE */
+  .badge {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 3px;
+  }
+  .badge-submitted { background: #e8f7ef; color: var(--success); }
+  .badge-in-progress { background: #fff3cd; color: #856404; }
+  .badge-not-started { background: var(--light-gray); color: var(--gray); }
+
+  /* ADMIN */
+  .admin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .stat-card .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .stat-card .stat-label {
+    font-size: 12px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .submission-row {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .submission-row:hover { border-color: var(--cyan); }
+  .submission-row-info h4 {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .submission-row-info p {
+    font-size: 13px;
+    color: var(--gray);
+    margin: 0;
+  }
+
+  /* REVIEW PANEL */
+  .review-section {
+    margin-bottom: 28px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .review-section-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+  .review-section-header .toggle { font-size: 18px; color: var(--cyan); }
+  .review-section-body { padding: 20px; display: none; }
+  .review-section-body.open { display: block; }
+  .review-qa { margin-bottom: 20px; }
+  .review-qa:last-child { margin-bottom: 0; }
+  .review-q {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .review-a {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    background: var(--light-gray);
+    border-radius: 4px;
+    padding: 12px 14px;
+    min-height: 40px;
+  }
+  .review-a.empty { color: var(--gray); font-style: italic; }
+
+  /* ALERT */
+  .alert {
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .alert-error { background: #fdecea; border-left: 4px solid #c0392b; color: #7b1a13; }
+  .alert-success { background: #e8f7ef; border-left: 4px solid #1a7a4a; color: #0e4a2b; }
+  .alert-info { background: #e6f3fa; border-left: 4px solid var(--cyan); color: #0a4a6e; }
+
+  /* UTILITIES */
+  .text-center { text-align: center; }
+  .mt-8 { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+  .mt-24 { margin-top: 24px; }
+  .mb-0 { margin-bottom: 0; }
+  .flex { display: flex; }
+  .gap-12 { gap: 12px; }
+  .hidden { display: none; }
+
+  /* ADMIN LINK */
+  .admin-link-wrap {
+    text-align: center;
+    margin-top: 32px;
+  }
+  .admin-link {
+    font-size: 12px;
+    color: var(--gray);
+    cursor: pointer;
+    text-decoration: underline;
+    background: none;
+    border: none;
+    font-family: inherit;
+  }
+  .admin-link:hover { color: var(--navy); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 24px 0;
+    font-size: 12px;
+    color: var(--gray);
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 16px; }
+    .header-inner { padding: 16px; }
+    .role-select-wrap { grid-template-columns: 1fr; }
+    .admin-grid { grid-template-columns: 1fr 1fr; }
+    .card { padding: 20px; }
+    .section-number { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <svg class="header-deco" viewBox="0 0 120 80" preserveAspectRatio="none">
+    <line x1="10" y1="80" x2="70" y2="0"/><line x1="25" y1="80" x2="85" y2="0"/>
+    <line x1="40" y1="80" x2="100" y2="0"/><line x1="55" y1="80" x2="115" y2="0"/>
+    <line x1="70" y1="80" x2="120" y2="5"/><line x1="5" y1="80" x2="55" y2="0"/>
+  </svg>
+  <div class="header-inner">
+    <div class="header-logo">
+      <svg class="logo-mark" viewBox="0 0 44 44" fill="none">
+        <rect x="1" y="1" width="42" height="42" rx="2" stroke="#303392" stroke-width="1.5" fill="none"/>
+        <line x1="8" y1="36" x2="28" y2="8" stroke="white" stroke-width="2"/>
+        <line x1="14" y1="38" x2="34" y2="10" stroke="white" stroke-width="2"/>
+        <line x1="20" y1="40" x2="40" y2="12" stroke="white" stroke-width="1.5"/>
+        <line x1="6" y1="38" x2="22" y2="8" stroke="#007FC4" stroke-width="2.5"/>
+        <line x1="12" y1="40" x2="28" y2="10" stroke="#007FC4" stroke-width="1.5"/>
+      </svg>
+      <div class="logo-text">
+        <span class="the">The</span>
+        <span class="marlin">Marlin</span>
+        <span class="alliance">Alliance Inc</span>
+      </div>
+    </div>
+    <div class="header-title">
+      <h1>Operational Intake</h1>
+      <p>Business Operations Team</p>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS BAR (hidden until intake starts) -->
+<div class="progress-wrap hidden" id="progressWrap">
+  <div class="progress-inner">
+    <span class="progress-label" id="progressSectionLabel">Section 1 of 11</span>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill" style="width:9%"></div>
+    </div>
+    <span class="progress-pct" id="progressPct">9%</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ===== SCREEN: WELCOME ===== -->
+  <div class="screen active" id="screenWelcome">
+    <div class="card">
+      <h2>Welcome</h2>
+      <div class="welcome-intro">
+        <p>This is the Business Operations team operational intake. Every member of this team is completing the same process — there are no right or wrong answers, and this is not a performance evaluation.</p>
+        <p>The purpose is straightforward: help your new VP understand the current state of your function — what you own, how things work today, what's working, what isn't, and what you need.</p>
+        <p>Your answers will be read carefully. Be direct. Be honest. This is your opportunity to put everything on the table.</p>
+      </div>
+
+      <div class="form-group">
+        <label for="inputName">Your full name</label>
+        <input type="text" id="inputName" placeholder="First and last name" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label for="inputRole">Your role</label>
+        <select id="inputRole">
+          <option value="">Select your role...</option>
+          <option value="HR Manager">HR Manager</option>
+          <option value="Recruiter">Recruiter</option>
+          <option value="Proposal Development Specialist">Proposal Development Specialist</option>
+          <option value="CMMC / Facility Security Specialist">CMMC / Facility Security Specialist</option>
+          <option value="Power Platform Developer">Power Platform Developer</option>
+          <option value="Office Administrator">Office Administrator (placeholder)</option>
+        </select>
+      </div>
+
+      <div id="welcomeError" class="alert alert-error hidden">Please enter your name and select your role to continue.</div>
+      <div id="resumeAlert" class="alert alert-info hidden"></div>
+
+      <div class="mt-16">
+        <button class="btn btn-primary" onclick="startIntake()">Begin Intake &rarr;</button>
+      </div>
+
+      <div class="what-to-expect">
+        <h3>What to Expect</h3>
+        <ul>
+          <li>11 sections covering all aspects of your function</li>
+          <li>4–6 open-ended questions per section</li>
+          <li>Estimated time: 45–60 minutes total</li>
+          <li>Your progress saves automatically — you can stop and return anytime</li>
+          <li>Once you submit, your responses go directly to your VP</li>
+        </ul>
+      </div>
+    </div>
+    <div class="admin-link-wrap">
+      <button class="admin-link" onclick="showAdminLogin()">Admin access</button>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN: INTAKE ===== -->
+  <div class="screen" id="screenIntake">
+    <div class="section-nav" id="sectionNav"></div>
+    <div class="card" id="sectionCard">
+      <!-- populated dynamically -->
+    </div>
+    <div class="footer">The Marlin Alliance Inc &mdash; Operational Intake &mdash; Confidential</div>
+  </div>
+
+  <!-- ===== SCREEN: SUBMIT CONFIRM ===== -->
+  <div class="screen" id="screenSubmit">
+    <div class="card text-center">
+      <div class="submit-screen-icon" style="margin: 0 auto 16px;">
+        <span class="submit-checkmark">&#10003;</span>
+      </div>
+      <h2>Intake Submitted</h2>
+      <p style="max-width:480px; margin: 12px auto 24px;">Your operational intake has been submitted. Your VP will review your responses as part of the onboarding process. Thank you for taking the time to be thorough — it matters.</p>
+      <div style="background: var(--light-gray); border-radius:4px; padding:16px 24px; display:inline-block; margin-bottom:24px;">
+        <p style="font-size:13px; color:var(--gray); margin:0;">Submitted by <strong id="submitName"></strong> &mdash; <span id="submitRole"></span></p>
+        <p style="font-size:12px; color:var(--gray); margin:4px 0 0;"><span id="submitTime"></span></p>
+      </div>
+      <div>
+        <button class="btn btn-outline" onclick="showScreen('screenWelcome'); resetWelcome();">Return to Start</button>
+      </div>
+    </div>
+    <div class="footer">The Marlin Alliance Inc &mdash; Operational Intake &mdash; Confidential</div>
+  </div>
+
+  <!-- ===== SCREEN: ADMIN LOGIN ===== -->
+  <div class="screen" id="screenAdminLogin">
+    <div class="card" style="max-width:420px; margin: 0 auto;">
+      <h2>Admin Access</h2>
+      <p style="color:var(--text-muted); margin-bottom:24px;">This area is for the VP of Business Operations to review submitted intake responses.</p>
+      <div class="form-group">
+        <label for="adminPassword">Password</label>
+        <input type="password" id="adminPassword" placeholder="Enter admin password" onkeydown="if(event.key==='Enter') verifyAdmin()">
+      </div>
+      <div id="adminError" class="alert alert-error hidden">Incorrect password.</div>
+      <div class="flex gap-12 mt-16">
+        <button class="btn btn-primary" onclick="verifyAdmin()">Enter</button>
+        <button class="btn btn-ghost" onclick="showScreen('screenWelcome')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN: ADMIN DASHBOARD ===== -->
+  <div class="screen" id="screenAdmin">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+      <div>
+        <h2 style="margin-bottom:4px;">Submissions</h2>
+        <p style="color:var(--gray); font-size:14px; margin:0;">Business Operations Operational Intake</p>
+      </div>
+      <button class="btn btn-ghost" onclick="showScreen('screenWelcome')">Exit Admin</button>
+    </div>
+
+    <div class="admin-grid" id="adminStats">
+      <!-- populated dynamically -->
+    </div>
+
+    <div id="adminList">
+      <!-- populated dynamically -->
+    </div>
+
+    <div class="footer">The Marlin Alliance Inc &mdash; Admin View &mdash; Confidential</div>
+  </div>
+
+  <!-- ===== SCREEN: REVIEW SINGLE SUBMISSION ===== -->
+  <div class="screen" id="screenReview">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h2 id="reviewName" style="margin-bottom:2px;"></h2>
+        <p id="reviewMeta" style="color:var(--gray); font-size:14px; margin:0;"></p>
+      </div>
+      <button class="btn btn-ghost" onclick="showAdminDashboard()">&larr; Back to Submissions</button>
+    </div>
+    <div id="reviewContent"></div>
+    <div class="footer">The Marlin Alliance Inc &mdash; Admin View &mdash; Confidential</div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+const ADMIN_PASSWORD = 'marlin2025';
+
+const SECTIONS = [
+  {
+    id: 'current_state',
+    title: 'Current State',
+    description: 'Day-to-day realities of your function — what you own, what\'s working, what\'s urgent.',
+    questions: [
+      { id: 'q1', text: 'Describe what you do day to day. What does a typical week look like?', hint: 'Be specific — what tasks, meetings, recurring responsibilities fill your time?' },
+      { id: 'q2', text: 'What is working well right now in your function?', hint: 'Processes, tools, relationships, outputs — what would you not want changed?' },
+      { id: 'q3', text: 'What is not working? Where are the friction points, gaps, or recurring frustrations?', hint: 'Be candid. This is the right place to surface problems.' },
+      { id: 'q4', text: 'What is most urgent right now — something that needs attention in the next 30 days?', hint: 'Deadlines, risks, things that have been on the back burner too long.' },
+      { id: 'q5', text: 'Is there anything about your current workload or capacity that leadership should understand?', hint: 'Bandwidth constraints, coverage gaps, things you\'re absorbing that aren\'t officially your job.' }
+    ]
+  },
+  {
+    id: 'business_processes',
+    title: 'Business Processes',
+    description: 'How work actually gets done — what\'s documented, what lives in someone\'s head.',
+    questions: [
+      { id: 'q1', text: 'What are the key recurring processes you own or support?', hint: 'List them out — weekly, monthly, annual, event-triggered.' },
+      { id: 'q2', text: 'Which of these processes are documented? Where does that documentation live?', hint: 'SOPs, checklists, SharePoint pages, email threads — whatever form it takes.' },
+      { id: 'q3', text: 'Which processes are informal or exist only in your head (or someone else\'s)?', hint: 'These are the institutional knowledge risks.' },
+      { id: 'q4', text: 'Where do processes break down or create handoff problems with other functions?', hint: 'Think about where things fall through the cracks or cause confusion.' },
+      { id: 'q5', text: 'What process, if improved or documented, would have the highest impact?', hint: 'If you could fix one thing about how work flows, what would it be?' }
+    ]
+  },
+  {
+    id: 'data_sources',
+    title: 'Data & Information Sources',
+    description: 'What data you work with, where it lives, what you track and report.',
+    questions: [
+      { id: 'q1', text: 'What data or information do you work with regularly in your function?', hint: 'Employee records, pipeline data, compliance logs, contract documents — whatever you touch.' },
+      { id: 'q2', text: 'Where does that data live? What systems, files, or locations?', hint: 'SharePoint, spreadsheets, vendor systems, email inboxes — be specific.' },
+      { id: 'q3', text: 'What do you report on, to whom, and how often?', hint: 'Formal reports, informal updates, dashboards, status emails.' },
+      { id: 'q4', text: 'What data do you wish you had but don\'t? What are the visibility gaps?', hint: 'Things you can\'t easily answer when someone asks.' },
+      { id: 'q5', text: 'How confident are you in the accuracy and currency of the data you rely on?', hint: 'Be honest about data quality issues.' }
+    ]
+  },
+  {
+    id: 'tools_systems',
+    title: 'Tools, Systems & Licenses',
+    description: 'Software, platforms, and technology in use — what\'s helping, what\'s missing.',
+    questions: [
+      { id: 'q1', text: 'What software and platforms do you use regularly to do your job?', hint: 'Everything — Microsoft 365 apps, HR systems, recruiting tools, compliance tools, anything else.' },
+      { id: 'q2', text: 'What licenses or subscriptions does your function own or depend on?', hint: 'Include any tools that would break your workflow if they disappeared.' },
+      { id: 'q3', text: 'What tools are underused, redundant, or not worth what we\'re paying for?', hint: 'Honest assessment — no sacred cows.' },
+      { id: 'q4', text: 'What tools or capabilities do you wish you had?', hint: 'Gaps that slow you down or create risk.' },
+      { id: 'q5', text: 'Are there any tools or systems that only you know how to use or maintain?', hint: 'Single points of failure from a technology standpoint.' }
+    ]
+  },
+  {
+    id: 'budget_finance',
+    title: 'Budget & Financial Commitments',
+    description: 'Recurring costs, vendor contracts, and upcoming financial obligations.',
+    questions: [
+      { id: 'q1', text: 'What recurring costs does your function generate? (subscriptions, licenses, services)', hint: 'Best estimate of monthly or annual spend by category.' },
+      { id: 'q2', text: 'Are there any vendor contracts or commitments with upcoming renewals or expiration dates?', hint: 'Anything that needs a decision in the next 90 days.' },
+      { id: 'q3', text: 'Are there any known upcoming expenses that aren\'t yet budgeted or approved?', hint: 'Planned hires, tool purchases, certification costs, upcoming events.' },
+      { id: 'q4', text: 'Is there anything about budget or financial commitments that leadership may not be aware of?', hint: 'Surprises, informal commitments, things in progress.' }
+    ]
+  },
+  {
+    id: 'vendors',
+    title: 'Vendors & External Relationships',
+    description: 'External partners, contractors, and service providers your function depends on.',
+    questions: [
+      { id: 'q1', text: 'What external vendors or service providers does your function work with?', hint: 'Staffing agencies, consultants, platforms with support relationships, professional services.' },
+      { id: 'q2', text: 'How is each of those relationships performing? Any concerns?', hint: 'Be direct — what\'s working and what isn\'t.' },
+      { id: 'q3', text: 'Are there any vendor contracts that need attention, renegotiation, or termination?', hint: 'Contracts that have auto-renewed without review, poor performers, expired agreements.' },
+      { id: 'q4', text: 'Are there external relationships — partners, consultants, professional contacts — that are valuable and should be maintained?', hint: 'Relationships that exist because of you personally and might not survive a transition.' }
+    ]
+  },
+  {
+    id: 'dependencies',
+    title: 'Dependencies & Cross-Functional Relationships',
+    description: 'What you need from others, and what others need from you.',
+    questions: [
+      { id: 'q1', text: 'What do you regularly depend on from other parts of the business to do your job?', hint: 'Information, approvals, inputs, access, support — from which functions?' },
+      { id: 'q2', text: 'What do other parts of the business regularly depend on from you?', hint: 'Who comes to you, what do they need, and how often?' },
+      { id: 'q3', text: 'Where are those cross-functional relationships working well?', hint: 'Good handoffs, reliable partners, clear expectations.' },
+      { id: 'q4', text: 'Where are those relationships strained, unclear, or creating problems?', hint: 'Friction, dropped balls, unclear ownership, turf issues.' },
+      { id: 'q5', text: 'Are there relationships with people outside the company (Navy contacts, agency reps, partners) that affect your work?', hint: 'External dependencies that may not be visible to leadership.' }
+    ]
+  },
+  {
+    id: 'risks',
+    title: 'Risks & Known Problems',
+    description: 'Compliance risks, personnel risks, and things leadership may not know.',
+    questions: [
+      { id: 'q1', text: 'What compliance risks or regulatory concerns exist in your function?', hint: 'Legal, HR, CMMC, contractual — anything with a penalty or audit exposure.' },
+      { id: 'q2', text: 'What operational risks would you flag? Things that could break or cause a problem?', hint: 'Single points of failure, things held together with duct tape, fragile dependencies.' },
+      { id: 'q3', text: 'Are there personnel risks your new VP should be aware of?', hint: 'Flight risks, capability gaps, relationship issues — anything that affects team stability.' },
+      { id: 'q4', text: 'What are the things that could go wrong in the next 6 months that leadership should be prepared for?', hint: 'Known risks that are currently unmitigated or under-resourced.' },
+      { id: 'q5', text: 'Is there anything that you\'ve been managing that leadership doesn\'t know about — but should?', hint: 'No wrong answers here. This is exactly the right time to surface these.' }
+    ]
+  },
+  {
+    id: 'metrics',
+    title: 'Metrics & Reporting',
+    description: 'What\'s measured today, what should be, and what good looks like.',
+    questions: [
+      { id: 'q1', text: 'What metrics or KPIs does your function currently track?', hint: 'Formal or informal — anything you measure or report on.' },
+      { id: 'q2', text: 'How are those metrics tracked today, and how often?', hint: 'Spreadsheet, system report, manual tally, memory — be honest.' },
+      { id: 'q3', text: 'What should be measured that currently isn\'t?', hint: 'Gaps in visibility — things that are hard to answer when someone asks "how are we doing?"' },
+      { id: 'q4', text: 'What does "good" look like in your function? How would you know you\'re doing well?', hint: 'Your own definition of success — not what\'s in the job description.' },
+      { id: 'q5', text: 'What reporting do you currently produce for others, and does it serve the purpose it\'s meant to?', hint: 'Reports that are useful vs. reports that exist because they\'ve always existed.' }
+    ]
+  },
+  {
+    id: 'formalize',
+    title: 'What Needs to Be Formalized',
+    description: 'Tribal knowledge, informal agreements, and single points of failure.',
+    questions: [
+      { id: 'q1', text: 'What knowledge exists in your head that isn\'t written down anywhere?', hint: 'If you were out for two weeks unexpectedly, what would break or be unclear?' },
+      { id: 'q2', text: 'What informal agreements or understandings exist that should be formal policy or documented process?', hint: 'Handshake deals, verbal commitments, norms that "everyone knows" but aren\'t written.' },
+      { id: 'q3', text: 'What processes or functions are currently single-person-dependent?', hint: 'Things only you — or one specific person — know how to do.' },
+      { id: 'q4', text: 'What has been deferred or put off that needs to get done?', hint: 'Things that have been on the list but never made it to the top.' },
+      { id: 'q5', text: 'What would you want documented before you went on a two-week vacation?', hint: 'Practical test of what\'s missing.' }
+    ]
+  },
+  {
+    id: 'what_you_need',
+    title: 'What Do You Need',
+    description: 'What would make the biggest difference, and what you need from your new VP.',
+    questions: [
+      { id: 'q1', text: 'What is the single most important thing your new VP could do to support you in the first 90 days?', hint: 'Be specific. What decision, resource, or action would have the most impact?' },
+      { id: 'q2', text: 'What resources, tools, budget, or headcount would make your function meaningfully more effective?', hint: 'Make the case for what you need — don\'t self-censor.' },
+      { id: 'q3', text: 'What do you want your new VP to understand about your role that may not be obvious from the outside?', hint: 'Context that would help them lead you well.' },
+      { id: 'q4', text: 'What are your professional goals? Where do you want to be growing in this role?', hint: 'Skills, responsibilities, trajectory — what matters to you professionally.' },
+      { id: 'q5', text: 'Is there anything else you want to put on the table that wasn\'t covered in any of the previous sections?', hint: 'Catch-all — anything that\'s been on your mind.' }
+    ]
+  }
+];
+
+// STATE
+let currentUser = { name: '', role: '' };
+let currentSectionIndex = 0;
+let answers = {}; // answers[sectionId][questionId] = text
+
+// ---- STORAGE HELPERS ----
+function storageKey(name, role) {
+  return 'intake:' + name.trim().toLowerCase().replace(/\s+/g,'_') + ':' + role.trim().toLowerCase().replace(/\s+/g,'_');
+}
+
+async function saveProgress() {
+  const key = storageKey(currentUser.name, currentUser.role);
+  const data = {
+    name: currentUser.name,
+    role: currentUser.role,
+    answers: answers,
+    currentSection: currentSectionIndex,
+    status: 'in_progress',
+    lastSaved: new Date().toISOString()
+  };
+  try {
+    await window.storage.set(key, JSON.stringify(data), true);
+  } catch(e) { console.warn('Storage save failed', e); }
+}
+
+async function loadProgress(name, role) {
+  const key = storageKey(name, role);
+  try {
+    const result = await window.storage.get(key, true);
+    if (result && result.value) return JSON.parse(result.value);
+  } catch(e) {}
+  return null;
+}
+
+async function submitIntake() {
+  const key = storageKey(currentUser.name, currentUser.role);
+  const data = {
+    name: currentUser.name,
+    role: currentUser.role,
+    answers: answers,
+    status: 'submitted',
+    submittedAt: new Date().toISOString()
+  };
+  try {
+    await window.storage.set(key, JSON.stringify(data), true);
+  } catch(e) { console.warn('Storage submit failed', e); }
+}
+
+async function getAllSubmissions() {
+  const results = [];
+  try {
+    const keys = await window.storage.list('intake:', true);
+    if (keys && keys.keys) {
+      for (const k of keys.keys) {
+        try {
+          const r = await window.storage.get(k, true);
+          if (r && r.value) results.push(JSON.parse(r.value));
+        } catch(e) {}
+      }
+    }
+  } catch(e) {}
+  return results;
+}
+
+// ---- SCREEN MANAGEMENT ----
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('progressWrap').classList.toggle('hidden', id !== 'screenIntake');
+  window.scrollTo(0,0);
+}
+
+function resetWelcome() {
+  document.getElementById('inputName').value = '';
+  document.getElementById('inputRole').value = '';
+  document.getElementById('resumeAlert').classList.add('hidden');
+  document.getElementById('welcomeError').classList.add('hidden');
+  currentUser = { name: '', role: '' };
+  answers = {};
+  currentSectionIndex = 0;
+}
+
+// ---- WELCOME / START ----
+async function startIntake() {
+  const name = document.getElementById('inputName').value.trim();
+  const role = document.getElementById('inputRole').value;
+  if (!name || !role) {
+    document.getElementById('welcomeError').classList.remove('hidden');
+    return;
+  }
+  document.getElementById('welcomeError').classList.add('hidden');
+  currentUser = { name, role };
+  answers = {};
+
+  // Try to load saved progress
+  const saved = await loadProgress(name, role);
+  if (saved) {
+    if (saved.status === 'submitted') {
+      document.getElementById('welcomeError').classList.remove('hidden');
+      document.getElementById('welcomeError').textContent = 'This intake has already been submitted for ' + name + '. Contact your VP if you need to make changes.';
+      return;
+    }
+    answers = saved.answers || {};
+    currentSectionIndex = saved.currentSection || 0;
+  } else {
+    currentSectionIndex = 0;
+  }
+
+  buildSectionNav();
+  renderSection(currentSectionIndex);
+  showScreen('screenIntake');
+}
+
+// ---- SECTION NAV ----
+function buildSectionNav() {
+  const nav = document.getElementById('sectionNav');
+  nav.innerHTML = '';
+  SECTIONS.forEach((s, i) => {
+    const pill = document.createElement('button');
+    pill.className = 'section-pill';
+    pill.textContent = (i+1) + '. ' + s.title;
+    pill.onclick = () => navigateToSection(i);
+    nav.appendChild(pill);
+  });
+  updateNavPills();
+}
+
+function updateNavPills() {
+  const pills = document.querySelectorAll('.section-pill');
+  pills.forEach((pill, i) => {
+    pill.classList.remove('active', 'done');
+    if (i === currentSectionIndex) pill.classList.add('active');
+    else if (isSectionStarted(i)) pill.classList.add('done');
+  });
+}
+
+function isSectionStarted(i) {
+  const s = SECTIONS[i];
+  if (!answers[s.id]) return false;
+  return Object.values(answers[s.id]).some(v => v && v.trim().length > 0);
+}
+
+function navigateToSection(i) {
+  collectCurrentAnswers();
+  saveProgress();
+  currentSectionIndex = i;
+  renderSection(i);
+  window.scrollTo(0,0);
+}
+
+// ---- RENDER SECTION ----
+function renderSection(index) {
+  const section = SECTIONS[index];
+  const card = document.getElementById('sectionCard');
+  const savedAnswers = answers[section.id] || {};
+
+  let html = `
+    <div class="section-header">
+      <div class="section-number">${String(index+1).padStart(2,'0')}</div>
+      <div class="section-meta">
+        <h2>${section.title}</h2>
+        <p>${section.description}</p>
+      </div>
+    </div>
+  `;
+
+  section.questions.forEach(q => {
+    const val = savedAnswers[q.id] || '';
+    html += `
+      <div class="question-block">
+        <div class="question-text">${q.text}</div>
+        ${q.hint ? `<div class="question-hint">${q.hint}</div>` : ''}
+        <textarea id="ans_${section.id}_${q.id}" rows="4" placeholder="Your response...">${escHtml(val)}</textarea>
+      </div>
+    `;
+  });
+
+  const isLast = index === SECTIONS.length - 1;
+  html += `
+    <div class="nav-buttons">
+      <div>
+        ${index > 0 ? `<button class="btn btn-ghost" onclick="goSection(-1)">&larr; Previous</button>` : ''}
+      </div>
+      <div class="flex gap-12">
+        <button class="btn btn-ghost" onclick="saveAndContinueLater()">Save &amp; Return Later</button>
+        ${isLast
+          ? `<button class="btn btn-cyan" onclick="confirmSubmit()">Submit Intake &rarr;</button>`
+          : `<button class="btn btn-primary" onclick="goSection(1)">Save &amp; Continue &rarr;</button>`
+        }
+      </div>
+    </div>
+  `;
+
+  card.innerHTML = html;
+  updateProgress(index);
+  updateNavPills();
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function collectCurrentAnswers() {
+  const section = SECTIONS[currentSectionIndex];
+  if (!answers[section.id]) answers[section.id] = {};
+  section.questions.forEach(q => {
+    const el = document.getElementById(`ans_${section.id}_${q.id}`);
+    if (el) answers[section.id][q.id] = el.value;
+  });
+}
+
+function goSection(dir) {
+  collectCurrentAnswers();
+  saveProgress();
+  currentSectionIndex += dir;
+  renderSection(currentSectionIndex);
+  window.scrollTo(0,0);
+}
+
+function saveAndContinueLater() {
+  collectCurrentAnswers();
+  saveProgress();
+  const card = document.getElementById('sectionCard');
+  const alert = document.createElement('div');
+  alert.className = 'alert alert-success';
+  alert.style.marginBottom = '16px';
+  alert.textContent = 'Progress saved. You can close this window and return anytime — your answers will be here.';
+  card.insertBefore(alert, card.firstChild);
+  setTimeout(() => alert.remove(), 4000);
+  window.scrollTo(0,0);
+}
+
+function updateProgress(index) {
+  const pct = Math.round(((index + 1) / SECTIONS.length) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressSectionLabel').textContent = `Section ${index+1} of ${SECTIONS.length}`;
+}
+
+// ---- SUBMIT ----
+async function confirmSubmit() {
+  collectCurrentAnswers();
+  if (!confirm(`Submit your completed intake?\n\nYour responses will be sent to your VP and cannot be edited after submission.\n\nReady to submit?`)) return;
+  await submitIntake();
+  document.getElementById('submitName').textContent = currentUser.name;
+  document.getElementById('submitRole').textContent = currentUser.role;
+  document.getElementById('submitTime').textContent = 'Submitted ' + new Date().toLocaleString('en-US', {dateStyle:'long', timeStyle:'short'});
+  showScreen('screenSubmit');
+}
+
+// ---- ADMIN ----
+function showAdminLogin() {
+  document.getElementById('adminPassword').value = '';
+  document.getElementById('adminError').classList.add('hidden');
+  showScreen('screenAdminLogin');
+}
+
+function verifyAdmin() {
+  const pw = document.getElementById('adminPassword').value;
+  if (pw === ADMIN_PASSWORD) {
+    showAdminDashboard();
+  } else {
+    document.getElementById('adminError').classList.remove('hidden');
+  }
+}
+
+async function showAdminDashboard() {
+  showScreen('screenAdmin');
+  const submissions = await getAllSubmissions();
+  renderAdminDashboard(submissions);
+}
+
+function renderAdminDashboard(submissions) {
+  const submitted = submissions.filter(s => s.status === 'submitted');
+  const inProgress = submissions.filter(s => s.status === 'in_progress');
+  const total = 6; // total expected
+
+  document.getElementById('adminStats').innerHTML = `
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--success)">${submitted.length}</div>
+      <div class="stat-label">Submitted</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:#856404">${inProgress.length}</div>
+      <div class="stat-label">In Progress</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">${Math.max(0, total - submitted.length - inProgress.length)}</div>
+      <div class="stat-label">Not Started</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">${total}</div>
+      <div class="stat-label">Total Expected</div>
+    </div>
+  `;
+
+  let listHtml = '';
+  if (submissions.length === 0) {
+    listHtml = `<div class="alert alert-info">No submissions yet. Share the app link with your team to get started.</div>`;
+  } else {
+    // Sort: submitted first, then in_progress
+    const sorted = [...submitted, ...inProgress];
+    sorted.forEach(s => {
+      const badgeClass = s.status === 'submitted' ? 'badge-submitted' : 'badge-in-progress';
+      const badgeText = s.status === 'submitted' ? 'Submitted' : 'In Progress';
+      const date = s.submittedAt
+        ? new Date(s.submittedAt).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'})
+        : s.lastSaved
+        ? 'Last saved ' + new Date(s.lastSaved).toLocaleDateString('en-US', {month:'short', day:'numeric'})
+        : '';
+      const sectionsAnswered = SECTIONS.filter(sec => {
+        const a = s.answers && s.answers[sec.id];
+        return a && Object.values(a).some(v => v && v.trim());
+      }).length;
+
+      listHtml += `
+        <div class="submission-row" onclick='reviewSubmission(${JSON.stringify(s).replace(/'/g,"&#39;")})'>
+          <div class="submission-row-info">
+            <h4>${escHtml(s.name)}</h4>
+            <p>${escHtml(s.role)} &mdash; ${sectionsAnswered} of 11 sections answered &mdash; ${date}</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="badge ${badgeClass}">${badgeText}</span>
+            <span style="color:var(--gray); font-size:18px;">›</span>
+          </div>
+        </div>
+      `;
+    });
+  }
+  document.getElementById('adminList').innerHTML = listHtml;
+}
+
+function reviewSubmission(submission) {
+  document.getElementById('reviewName').textContent = submission.name;
+  const date = submission.submittedAt
+    ? 'Submitted ' + new Date(submission.submittedAt).toLocaleDateString('en-US', {dateStyle:'long'})
+    : submission.lastSaved
+    ? 'Last saved ' + new Date(submission.lastSaved).toLocaleDateString('en-US', {dateStyle:'long'})
+    : '';
+  document.getElementById('reviewMeta').textContent = submission.role + (date ? ' — ' + date : '');
+
+  let html = '';
+  SECTIONS.forEach((section, i) => {
+    const sAnswers = (submission.answers && submission.answers[section.id]) || {};
+    const hasAnswers = Object.values(sAnswers).some(v => v && v.trim());
+
+    let questionsHtml = '';
+    section.questions.forEach(q => {
+      const answer = sAnswers[q.id] || '';
+      questionsHtml += `
+        <div class="review-qa">
+          <div class="review-q">${q.text}</div>
+          <div class="review-a ${!answer.trim() ? 'empty' : ''}">${answer.trim() ? escHtml(answer) : 'No response provided.'}</div>
+        </div>
+      `;
+    });
+
+    html += `
+      <div class="review-section">
+        <div class="review-section-header" onclick="toggleReviewSection(this)">
+          <span>${String(i+1).padStart(2,'0')}. ${section.title}</span>
+          <span class="toggle">${hasAnswers ? '▼' : '▼'}</span>
+        </div>
+        <div class="review-section-body ${i === 0 ? 'open' : ''}">
+          ${questionsHtml}
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById('reviewContent').innerHTML = html;
+  showScreen('screenReview');
+}
+
+function toggleReviewSection(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('open');
+}
+</script>
+</body>
+</html>
